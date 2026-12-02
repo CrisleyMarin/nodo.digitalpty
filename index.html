@@ -3,237 +3,181 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nodo Digital · Páginas web y sistemas para tu negocio</title>
-<meta name="description" content="Páginas web y sistemas a la medida para negocios locales en Panamá. Cotiza sin costo.">
+<title>Nodo Digital · Páginas web para tu negocio</title>
+<meta name="description" content="Páginas web rápidas, hechas para el celular y con botón directo a WhatsApp. Cotiza sin costo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
 <style>
-  :root{
-    --navy:#0F1B2D; --accent:#FFB547; --bg:#F5F7FA; --white:#FFFFFF;
-    --line:#D5DBE5; --muted:#44536B; --soft:#C9D2DF; --gold:#8A5A00;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;font-family:Inter,sans-serif;color:var(--navy);background:var(--bg)}
+  html{scroll-behavior:smooth}
+  body{margin:0}
   a{text-decoration:none}
   a:hover{opacity:.85}
-  h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif;font-weight:700;margin:0}
-  .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
-  .dark{background:var(--navy);color:var(--bg)}
-
-  /* NAV */
-  .nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:20px 0}
-  .brand{display:flex;align-items:center;gap:12px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:24px;letter-spacing:1px}
-  .links{display:flex;flex-wrap:wrap;align-items:center;gap:24px;font-weight:500}
-  .links a{color:var(--bg)}
-  .btn{display:inline-block;background:var(--accent);color:var(--navy)!important;border-radius:999px;padding:12px 24px;font-weight:600}
-  .btn-lg{border-radius:14px;padding:18px 32px;font-size:18px}
-  .btn-ghost{display:inline-block;border:2px solid #3A4A63;color:var(--bg);border-radius:14px;padding:16px 30px;font-weight:600;font-size:18px}
-
-  /* HERO */
-  .hero{padding:72px 0 96px;display:flex;flex-direction:column;gap:32px}
-  .hero h1{font-size:clamp(44px,7vw,92px);line-height:1.04;letter-spacing:-2px;max-width:900px}
-  .hero h1 span{color:var(--accent)}
-  .hero p{font-size:22px;line-height:1.5;color:var(--soft);max-width:680px;margin:0}
-  .row{display:flex;flex-wrap:wrap;gap:16px}
-
-  /* SECCIONES */
-  section{padding:80px 0 8px}
-  .eyebrow{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;letter-spacing:3px;color:var(--gold)}
-  h2{font-size:44px;line-height:1.1;letter-spacing:-1px;margin-top:12px}
-  .lead{font-size:18px;line-height:1.5;color:var(--muted);max-width:680px;margin:12px 0 0}
-  .cards{display:flex;flex-wrap:wrap;gap:20px;margin-top:40px}
-  .card{flex:1 1 300px;background:var(--white);border:2px solid var(--line);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:12px}
-  .card h3{font-size:28px}
-  .card p{font-size:18px;line-height:1.5;color:var(--muted);margin:0}
-  .card.featured{background:var(--navy);color:var(--bg);border-color:var(--navy)}
-  .card.featured p{color:var(--soft)}
-  .quote{align-self:flex-start;margin-top:auto}
-
-  /* DEMOS */
-  .tabs{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0}
-  .tab{cursor:pointer;border:2px solid var(--navy);border-radius:999px;padding:12px 24px;font:600 17px Inter,sans-serif;min-height:44px;background:var(--white);color:var(--navy)}
-  .tab[aria-selected="true"]{background:var(--navy);color:var(--bg)}
-  .panel{display:none;background:var(--white);border:2px solid var(--line);border-radius:24px;padding:28px}
-  .panel.active{display:block}
-  .panel-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:24px}
-  .panel-head h3{font-size:26px}
-  .panel-head small{font-size:16px;color:var(--muted)}
-  .kpis{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:24px}
-  .kpi{flex:1 1 180px;background:var(--bg);border-radius:16px;padding:20px}
-  .kpi small{display:block;font-size:15px;color:var(--muted)}
-  .kpi b{font-family:'Space Grotesk',sans-serif;font-size:38px}
-  .scroll{overflow-x:auto}
-  .table{min-width:560px;font-size:17px}
-  .tr{display:flex;padding:14px 8px;border-bottom:1px solid #E6EAF0}
-  .tr.th{font-weight:600;color:var(--muted);border-bottom:2px solid var(--line);padding:12px 8px}
-  .tr:last-child{border-bottom:0}
-  .tr>div:nth-child(1),.tr>div:nth-child(2){flex:2}
-  .tr>div:nth-child(3),.tr>div:nth-child(4){flex:1}
-  .invoice{display:flex;flex-wrap:wrap;gap:28px}
-  .invoice>div{flex:1 1 300px}
-  .line{display:flex;padding:12px 0;border-bottom:1px solid #E6EAF0;font-size:17px}
-  .line.th{font-weight:600;color:var(--muted);border-bottom:2px solid var(--line);padding:10px 0}
-  .line .d{flex:3}.line .q{flex:1;text-align:right}.line .m{flex:1;text-align:right}
-  .sum{display:flex;justify-content:space-between;padding:6px 0;font-size:17px}
-  .sum.total{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:26px;padding-top:12px}
-  .chip{display:flex;justify-content:space-between;background:var(--bg);border-radius:14px;padding:14px 16px;font-size:17px;margin-top:12px}
-  .chip b{font-weight:600}
-  .sites{display:flex;flex-wrap:wrap;gap:20px}
-  .site{flex:1 1 260px;border:2px solid var(--line);border-radius:24px;overflow:hidden}
-  .site .top{padding:28px 24px;display:flex;flex-direction:column;gap:8px}
-  .site .top b{font-family:'Space Grotesk',sans-serif;font-size:28px}
-  .site .body{padding:20px 24px;font-size:17px}
-  .site .body p{margin:6px 0 0;color:var(--muted)}
-
-  /* CONTACTO */
-  .cta{background:var(--accent);border-radius:28px;padding:48px 40px;margin:72px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
-  .cta h2{font-size:40px;margin:0}
-  .cta p{font-size:19px;margin:8px 0 0}
-  .cta .data{font-size:20px;font-weight:600;display:flex;flex-direction:column;gap:6px}
-  /* MODAL COTIZAR */
-  .modal{border:0;border-radius:24px;padding:32px;max-width:420px;width:calc(100% - 32px);color:var(--navy);background:var(--white)}
+  /* Ventana de cotizar */
+  .modal{border:0;border-radius:24px;padding:32px;max-width:420px;width:calc(100% - 32px);color:#0F1B2D;background:#FFFFFF;font-family:Inter,sans-serif}
   .modal::backdrop{background:rgba(15,27,45,.6)}
-  .modal h3{font-size:26px}
-  .modal p{color:var(--muted);font-size:17px;line-height:1.5;margin:8px 0 24px}
+  .modal h3{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:26px;margin:0}
+  .modal p{color:#44536B;font-size:17px;line-height:1.5;margin:8px 0 24px}
   .modal .opts{display:flex;flex-direction:column;gap:12px}
   .opt{display:flex;align-items:center;gap:12px;border-radius:14px;padding:16px 20px;font-weight:600;font-size:18px;color:#fff}
   .opt.wa{background:#1FA855}
-  .opt.mail{background:var(--navy)}
+  .opt.mail{background:#0F1B2D}
   .opt svg{flex:none}
-  .modal .close{position:absolute;top:14px;right:16px;background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:var(--muted)}
-  footer{padding:28px 0;color:var(--soft);font-size:15px}
-  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+  .modal .close{position:absolute;top:14px;right:16px;background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:#44536B}
 </style>
 </head>
 <body>
+<div style="width:100%;box-sizing:border-box;font-family:Inter,sans-serif;color:#0F1B2D;background:#F5F7FA">
 
-<header class="dark">
-  <div class="wrap">
-    <nav class="nav">
-      <div class="brand">
+  <!-- NAV + HERO -->
+  <div style="background:#0F1B2D;color:#F5F7FA">
+    <div style="max-width:1200px;margin:0 auto;padding:20px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+      <div style="display:flex;align-items:center;gap:12px">
         <svg width="36" height="36" viewBox="0 0 48 48" aria-hidden="true"><circle cx="10" cy="38" r="6" fill="#FFB547"/><circle cx="38" cy="38" r="6" fill="#F5F7FA"/><circle cx="24" cy="10" r="6" fill="#F5F7FA"/><path d="M10 38 L24 10 L38 38" stroke="#F5F7FA" stroke-width="3" fill="none" opacity="0.5"/></svg>
-        NODO DIGITAL
+        <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:24px;letter-spacing:1px">NODO DIGITAL</span>
       </div>
-      <div class="links">
-        <a href="#servicios">Servicios</a>
-        <a href="#demos">Demos</a>
-        <a href="#paquetes">Paquetes</a>
-        <a href="#contacto" class="btn">Cotizar</a>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;font-size:16px;font-weight:500">
+        <a href="#ejemplos" style="color:#F5F7FA">Ejemplos</a>
+        <a href="#paquetes" style="color:#F5F7FA">Paquetes</a>
+        <a href="#proceso" style="color:#F5F7FA">Cómo trabajamos</a>
+        <a href="#contacto" data-cotizar style="background:#FFB547;color:#0F1B2D;border-radius:999px;padding:12px 24px;font-weight:600">Cotizar</a>
       </div>
-    </nav>
-    <div class="hero">
-      <h1>Tu negocio, en línea y <span>bajo control.</span></h1>
-      <p>Creamos páginas web y sistemas a la medida para negocios locales en Panamá. Cotización sin costo, entrega rápida y soporte después de la entrega.</p>
-      <div class="row">
-        <a href="#contacto" class="btn btn-lg">Cotiza sin costo</a>
-        <a href="#demos" class="btn-ghost">Ver demos</a>
+    </div>
+    <div style="max-width:1200px;margin:0 auto;padding:72px 32px 96px;display:flex;flex-direction:column;gap:32px">
+      <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(44px,7vw,92px);line-height:1.04;letter-spacing:-2px;max-width:960px">Tu negocio merece un <span style="color:#FFB547">sitio web</span> que trabaje por ti.</div>
+      <div style="font-size:22px;line-height:1.5;color:#C9D2DF;max-width:700px">Diseñamos páginas web rápidas, hechas para el celular y listas para que tus clientes te escriban por WhatsApp.</div>
+      <div style="display:flex;flex-wrap:wrap;gap:16px">
+        <a href="#contacto" data-cotizar style="background:#FFB547;color:#0F1B2D;border-radius:14px;padding:18px 32px;font-weight:600;font-size:18px">Cotiza sin costo</a>
+        <a href="#ejemplos" style="border:2px solid #3A4A63;color:#F5F7FA;border-radius:14px;padding:16px 30px;font-weight:600;font-size:18px">Ver ejemplos</a>
       </div>
     </div>
   </div>
-</header>
 
-<main>
-  <section id="servicios" class="wrap">
-    <div class="eyebrow">SERVICIOS</div>
-    <h2>Lo que hacemos por tu negocio</h2>
-    <div class="cards">
-      <div class="card"><h3>Páginas web</h3><p>Sitios que cargan rápido, se ven bien en el celular y llevan a tus clientes directo a tu WhatsApp.</p></div>
-      <div class="card"><h3>Sistemas locales</h3><p>Inventario, ventas, citas y reservas hechos a la medida de cómo ya trabajas.</p></div>
-      <div class="card"><h3>Gestión de personal y facturas</h3><p>Sistemas de recursos humanos y de facturación para dejar atrás las hojas sueltas.</p></div>
+  <!-- BENEFICIOS -->
+  <div style="max-width:1200px;margin:0 auto;padding:88px 32px 24px;display:flex;flex-direction:column;gap:40px">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;letter-spacing:3px;color:#8A5A00">POR QUÉ UN SITIO WEB</div>
+      <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:44px;line-height:1.1;letter-spacing:-1px">Tu negocio abierto a toda hora</div>
     </div>
-  </section>
-
-  <section id="demos" class="wrap">
-    <div class="eyebrow">DEMOS</div>
-    <h2>Míralo funcionando</h2>
-    <p class="lead">Ejemplos con datos inventados. Tu sistema se construye con la información y el flujo de tu negocio.</p>
-
-    <div class="tabs" role="tablist">
-      <button class="tab" role="tab" aria-selected="true" data-panel="hr">Recursos Humanos</button>
-      <button class="tab" role="tab" aria-selected="false" data-panel="inv">Facturación</button>
-      <button class="tab" role="tab" aria-selected="false" data-panel="web">Páginas web</button>
-    </div>
-
-    <!-- RRHH -->
-    <div class="panel active" id="hr" role="tabpanel">
-      <div class="panel-head"><h3>Recursos Humanos</h3><small>Empresa de ejemplo: Distribuidora Horizonte</small></div>
-      <div class="kpis">
-        <div class="kpi"><small>Empleados activos</small><b>18</b></div>
-        <div class="kpi"><small>Vacaciones por aprobar</small><b>3</b></div>
-        <div class="kpi"><small>Permisos hoy</small><b>2</b></div>
+    <div style="display:flex;flex-wrap:wrap;gap:20px">
+      <div style="flex:1 1 300px;background:#FFFFFF;border:2px solid #D5DBE5;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:12px">
+        <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:28px">Que te encuentren</div>
+        <div style="font-size:18px;line-height:1.5;color:#44536B">Tus clientes ven quién eres, qué ofreces, dónde estás y a qué hora abres, sin tener que preguntar.</div>
       </div>
-      <div class="scroll"><div class="table">
-        <div class="tr th"><div>Empleado</div><div>Cargo</div><div>Días libres</div><div>Estado</div></div>
-        <div class="tr"><div>Marisol Quintero</div><div>Jefa de bodega</div><div>14</div><div>Activa</div></div>
-        <div class="tr"><div>Rodrigo Salcedo</div><div>Vendedor</div><div>6</div><div>Vacaciones</div></div>
-        <div class="tr"><div>Elena Batista</div><div>Contadora</div><div>22</div><div>Activa</div></div>
-        <div class="tr"><div>Joaquín Mendieta</div><div>Repartidor</div><div>9</div><div>Permiso</div></div>
-      </div></div>
+      <div style="flex:1 1 300px;background:#FFFFFF;border:2px solid #D5DBE5;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:12px">
+        <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:28px">Hecho para el celular</div>
+        <div style="font-size:18px;line-height:1.5;color:#44536B">Casi todos te van a ver desde el teléfono. Tu sitio se adapta y carga rápido.</div>
+      </div>
+      <div style="flex:1 1 300px;background:#FFFFFF;border:2px solid #D5DBE5;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:12px">
+        <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:28px">Directo a tu WhatsApp</div>
+        <div style="font-size:18px;line-height:1.5;color:#44536B">Un botón y el cliente te escribe. Menos pasos, más conversaciones.</div>
+      </div>
     </div>
+  </div>
 
-    <!-- FACTURACIÓN -->
-    <div class="panel" id="inv" role="tabpanel">
-      <div class="invoice">
-        <div>
-          <div class="panel-head"><h3>Factura 0042</h3><small>Cliente: Panadería Doña Rosa</small></div>
-          <div class="line th"><div class="d">Detalle</div><div class="q">Cant.</div><div class="m">Importe</div></div>
-          <div class="line"><div class="d">Pan integral (a $1.50)</div><div class="q">20</div><div class="m">$30.00</div></div>
-          <div class="line"><div class="d">Pastel tres leches (a $12.00)</div><div class="q">3</div><div class="m">$36.00</div></div>
-          <div class="line"><div class="d">Servicio de catering</div><div class="q">1</div><div class="m">$85.00</div></div>
-          <div class="sum"><span>Subtotal</span><span>$151.00</span></div>
-          <div class="sum"><span>ITBMS 7%</span><span>$10.57</span></div>
-          <div class="sum total"><span>Total</span><span>$161.57</span></div>
+  <!-- EJEMPLOS -->
+  <div id="ejemplos" style="max-width:1200px;margin:0 auto;padding:72px 32px 24px;display:flex;flex-direction:column;gap:40px">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;letter-spacing:3px;color:#8A5A00">EJEMPLOS</div>
+      <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:44px;line-height:1.1;letter-spacing:-1px">Así se puede ver el tuyo</div>
+      <div style="font-size:18px;line-height:1.5;color:#44536B;max-width:680px">Negocios de ejemplo, inventados. Cada sitio se diseña con tu logo, tus colores y tu información.</div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:24px">
+      <div style="flex:1 1 320px;background:#FFFFFF;border:2px solid #D5DBE5;border-radius:20px;overflow:hidden">
+        <div style="background:#E6EAF0;padding:12px 16px;display:flex;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:#B8C1CF"></span><span style="width:10px;height:10px;border-radius:50%;background:#B8C1CF"></span><span style="width:10px;height:10px;border-radius:50%;background:#B8C1CF"></span></div>
+        <div style="background:#3B2A20;color:#F7EBDD;padding:40px 24px;display:flex;flex-direction:column;gap:10px">
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:30px">Café Brisa Marina</div>
+          <div style="font-size:16px">Café de especialidad frente al mar</div>
+          <div style="align-self:flex-start;margin-top:8px;background:#F7EBDD;color:#3B2A20;border-radius:999px;padding:8px 18px;font-size:15px;font-weight:600">Ver el menú</div>
         </div>
-        <div>
-          <h3 style="font-size:22px">Facturas recientes</h3>
-          <div class="chip"><span>0042 · Doña Rosa</span><b>Pendiente</b></div>
-          <div class="chip"><span>0041 · Taller Los Pinos</span><b>Pagada</b></div>
-          <div class="chip"><span>0040 · Librería Aurora</span><b>Pagada</b></div>
-          <div class="chip"><span>0039 · Hotel Costa Sol</span><b>Vencida</b></div>
+        <div style="padding:20px 24px;font-size:17px;display:flex;flex-direction:column;gap:6px"><b>Landing con menú y ubicación</b><span style="color:#44536B">Horarios, mapa y pedido por WhatsApp.</span></div>
+      </div>
+      <div style="flex:1 1 320px;background:#FFFFFF;border:2px solid #D5DBE5;border-radius:20px;overflow:hidden">
+        <div style="background:#E6EAF0;padding:12px 16px;display:flex;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:#B8C1CF"></span><span style="width:10px;height:10px;border-radius:50%;background:#B8C1CF"></span><span style="width:10px;height:10px;border-radius:50%;background:#B8C1CF"></span></div>
+        <div style="background:#1F4D3A;color:#E8F5EE;padding:40px 24px;display:flex;flex-direction:column;gap:10px">
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:30px">Ferretería El Tornillo</div>
+          <div style="font-size:16px">Todo para tu obra, con entrega</div>
+          <div style="align-self:flex-start;margin-top:8px;background:#E8F5EE;color:#1F4D3A;border-radius:999px;padding:8px 18px;font-size:15px;font-weight:600">Ver catálogo</div>
         </div>
+        <div style="padding:20px 24px;font-size:17px;display:flex;flex-direction:column;gap:6px"><b>Catálogo con búsqueda</b><span style="color:#44536B">Productos por categoría y cotización en línea.</span></div>
       </div>
-    </div>
-
-    <!-- PÁGINAS WEB -->
-    <div class="panel" id="web" role="tabpanel" style="background:none;border:0;padding:0">
-      <div class="sites">
-        <div class="site" style="background:#fff"><div class="top" style="background:#3B2A20;color:#F7EBDD"><b>Café Brisa Marina</b><span>Café de especialidad frente al mar</span></div><div class="body"><b>Landing con menú y ubicación</b><p>Horarios, mapa y botón de pedido por WhatsApp.</p></div></div>
-        <div class="site" style="background:#fff"><div class="top" style="background:#1F4D3A;color:#E8F5EE"><b>Ferretería El Tornillo</b><span>Todo para tu obra, con entrega</span></div><div class="body"><b>Catálogo con búsqueda</b><p>Productos por categoría y cotización en línea.</p></div></div>
-        <div class="site" style="background:#fff"><div class="top" style="background:#1D4E89;color:#E8F1FB"><b>Clínica Dental Sonrisa</b><span>Agenda tu cita en un minuto</span></div><div class="body"><b>Sitio con agenda de citas</b><p>Selección de horario y recordatorio al paciente.</p></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="paquetes" class="wrap">
-    <div class="eyebrow">PAQUETES</div>
-    <h2>Elige tu punto de partida</h2>
-    <div class="cards">
-      <div class="card"><h3>Presencia</h3><p>Página de una sección, adaptada a celular, con WhatsApp, mapa y horarios. Dominio y hosting el primer año.</p><a href="#contacto" class="btn quote">Cotizar este paquete</a></div>
-      <div class="card featured"><h3>Negocio</h3><p>Web de hasta 5 secciones con catálogo o tienda en línea, pedidos por WhatsApp y correo con tu dominio.</p><a href="#contacto" class="btn quote">Cotizar este paquete</a></div>
-      <div class="card"><h3>Sistema</h3><p>Inventario, facturación, RRHH o citas a la medida, con usuarios, reportes, capacitación y soporte inicial.</p><a href="#contacto" class="btn quote">Cotizar este paquete</a></div>
-    </div>
-  </section>
-
-  <div class="wrap" id="contacto">
-    <div class="cta">
-      <div>
-        <h2>Cuéntame qué necesita tu negocio</h2>
-        <p>Te respondo con una cotización sin costo, sin compromiso.</p>
-      </div>
-      <div class="data">
-        <span>WhatsApp: <a href="https://wa.me/50761591475" style="color:inherit">6159-1475</a></span>
-        <span>Correo: <a href="mailto:infocrisleymarin@gmail.com" style="color:inherit">infocrisleymarin@gmail.com</a></span>
+      <div style="flex:1 1 320px;background:#FFFFFF;border:2px solid #D5DBE5;border-radius:20px;overflow:hidden">
+        <div style="background:#E6EAF0;padding:12px 16px;display:flex;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:#B8C1CF"></span><span style="width:10px;height:10px;border-radius:50%;background:#B8C1CF"></span><span style="width:10px;height:10px;border-radius:50%;background:#B8C1CF"></span></div>
+        <div style="background:#1D4E89;color:#E8F1FB;padding:40px 24px;display:flex;flex-direction:column;gap:10px">
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:30px">Clínica Dental Sonrisa</div>
+          <div style="font-size:16px">Agenda tu cita en un minuto</div>
+          <div style="align-self:flex-start;margin-top:8px;background:#E8F1FB;color:#1D4E89;border-radius:999px;padding:8px 18px;font-size:15px;font-weight:600">Agendar cita</div>
+        </div>
+        <div style="padding:20px 24px;font-size:17px;display:flex;flex-direction:column;gap:6px"><b>Sitio con agenda de citas</b><span style="color:#44536B">Selección de horario y recordatorio al paciente.</span></div>
       </div>
     </div>
   </div>
-</main>
 
-<footer class="dark">
-  <div class="wrap">
-    <div>Nodo Digital · Panamá</div>
-    <div>Las demos usan datos de ejemplo inventados.</div>
+  <!-- PAQUETES -->
+  <div id="paquetes" style="max-width:1200px;margin:0 auto;padding:72px 32px 24px;display:flex;flex-direction:column;gap:40px">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;letter-spacing:3px;color:#8A5A00">PAQUETES</div>
+      <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:44px;line-height:1.1;letter-spacing:-1px">Elige el sitio que necesitas</div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:20px">
+      <div style="flex:1 1 300px;background:#FFFFFF;border:2px solid #D5DBE5;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:16px">
+        <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:30px">Presencia</div>
+        <div style="font-size:18px;line-height:1.5;color:#44536B">Una página para que te encuentren.</div>
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:18px;line-height:1.3"><div>Una sección</div><div>Diseño adaptado a celular</div><div>Botón directo a WhatsApp</div><div>Mapa y horarios</div><div>Dominio y hosting el primer año</div></div>
+        <a href="#contacto" data-cotizar="Presencia" style="align-self:flex-start;margin-top:auto;background:#FFB547;color:#0F1B2D;border-radius:999px;padding:12px 24px;font-weight:600;font-size:17px">Cotizar este paquete</a>
+      </div>
+      <div style="flex:1 1 300px;background:#0F1B2D;color:#F5F7FA;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:16px">
+        <div style="display:inline-flex;align-self:flex-start;background:#FFB547;color:#0F1B2D;border-radius:999px;padding:6px 16px;font-size:15px;font-weight:600">Más pedido</div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:30px">Negocio</div>
+        <div style="font-size:18px;line-height:1.5;color:#C9D2DF">Web completa para mostrar todo lo que ofreces.</div>
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:18px;line-height:1.3"><div>Hasta 5 secciones</div><div>Galería o catálogo</div><div>Formulario de contacto</div><div>Correo con tu dominio</div><div>Dominio y hosting el primer año</div></div>
+        <a href="#contacto" data-cotizar="Negocio" style="align-self:flex-start;margin-top:auto;background:#FFB547;color:#0F1B2D;border-radius:999px;padding:12px 24px;font-weight:600;font-size:17px">Cotizar este paquete</a>
+      </div>
+      <div style="flex:1 1 300px;background:#FFFFFF;border:2px solid #D5DBE5;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:16px">
+        <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:30px">Tienda en línea</div>
+        <div style="font-size:18px;line-height:1.5;color:#44536B">Vende por internet las 24 horas.</div>
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:18px;line-height:1.3"><div>Catálogo con carrito</div><div>Pedidos por WhatsApp o pago en línea</div><div>Panel para editar tus productos</div><div>Capacitación para usarlo</div><div>Dominio y hosting el primer año</div></div>
+        <a href="#contacto" data-cotizar="Tienda en línea" style="align-self:flex-start;margin-top:auto;background:#FFB547;color:#0F1B2D;border-radius:999px;padding:12px 24px;font-weight:600;font-size:17px">Cotizar este paquete</a>
+      </div>
+    </div>
   </div>
-</footer>
+
+  <!-- PROCESO -->
+  <div id="proceso" style="max-width:1200px;margin:0 auto;padding:72px 32px 24px;display:flex;flex-direction:column;gap:40px">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;letter-spacing:3px;color:#8A5A00">CÓMO TRABAJAMOS</div>
+      <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:44px;line-height:1.1;letter-spacing:-1px">Cuatro pasos, sin enredos</div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:20px">
+      <div style="flex:1 1 240px;border-top:4px solid #FFB547;padding-top:20px;display:flex;flex-direction:column;gap:8px"><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:26px">1. Hablamos</div><div style="font-size:18px;line-height:1.5;color:#44536B">Me cuentas de tu negocio y qué necesitas. Te envío tu cotización sin costo.</div></div>
+      <div style="flex:1 1 240px;border-top:4px solid #FFB547;padding-top:20px;display:flex;flex-direction:column;gap:8px"><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:26px">2. Diseño</div><div style="font-size:18px;line-height:1.5;color:#44536B">Armo tu sitio con tu logo, tus colores y tu información.</div></div>
+      <div style="flex:1 1 240px;border-top:4px solid #FFB547;padding-top:20px;display:flex;flex-direction:column;gap:8px"><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:26px">3. Ajustes</div><div style="font-size:18px;line-height:1.5;color:#44536B">Lo revisas conmigo y corregimos lo que haga falta.</div></div>
+      <div style="flex:1 1 240px;border-top:4px solid #FFB547;padding-top:20px;display:flex;flex-direction:column;gap:8px"><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:26px">4. Publicación</div><div style="font-size:18px;line-height:1.5;color:#44536B">Lo publico en tu dominio y te explico cómo usarlo.</div></div>
+    </div>
+  </div>
+
+  <!-- CONTACTO -->
+  <div id="contacto" style="max-width:1200px;margin:0 auto;padding:72px 32px">
+    <div style="background:#FFB547;color:#0F1B2D;border-radius:28px;padding:48px 40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px">
+      <div style="display:flex;flex-direction:column;gap:8px;max-width:620px">
+        <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:40px;line-height:1.1">Cuéntame de tu negocio</div>
+        <div style="font-size:19px;line-height:1.5">Te respondo con una cotización sin costo y sin compromiso.</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;font-size:20px;font-weight:600">
+        <div>WhatsApp: <a href="https://wa.me/50761591475" style="color:#0F1B2D">6159-1475</a></div>
+        <div>Correo: <a href="mailto:infocrisleymarin@gmail.com" style="color:#0F1B2D">infocrisleymarin@gmail.com</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div style="background:#0F1B2D;color:#C9D2DF">
+    <div style="max-width:1200px;margin:0 auto;padding:28px 32px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:15px">
+      <div>Nodo Digital · Panamá</div>
+      <div>Los ejemplos son negocios inventados.</div>
+    </div>
+  </div>
+
+</div>
 
 <dialog class="modal" id="cotizarModal" aria-labelledby="cotizarTitulo">
   <button class="close" type="button" aria-label="Cerrar">&times;</button>
@@ -258,16 +202,15 @@
     var wa = document.getElementById('optWa');
     var mail = document.getElementById('optMail');
     var texto = document.getElementById('cotizarTexto');
-    if (!modal || typeof modal.showModal !== 'function') return; // navegador viejo: el enlace va a #contacto
+    if (!modal || typeof modal.showModal !== 'function') return; // navegador viejo: el enlace baja a #contacto
 
-    document.querySelectorAll('a.btn[href="#contacto"]').forEach(function (btn) {
+    document.querySelectorAll('a[data-cotizar]').forEach(function (btn) {
       btn.addEventListener('click', function (e) {
         e.preventDefault();
-        var card = btn.closest('.card');
-        var paquete = card ? card.querySelector('h3').textContent.trim() : '';
+        var paquete = btn.getAttribute('data-cotizar');
         var msg = paquete
           ? 'Hola, me interesa cotizar el paquete ' + paquete + '.'
-          : 'Hola, me interesa cotizar una página web o sistema para mi negocio.';
+          : 'Hola, me interesa cotizar una página web para mi negocio.';
         wa.href = 'https://wa.me/50761591475?text=' + encodeURIComponent(msg);
         mail.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=infocrisleymarin@gmail.com&su=' +
           encodeURIComponent(paquete ? 'Cotización paquete ' + paquete : 'Solicitud de cotización') +
@@ -281,20 +224,10 @@
 
     modal.querySelector('.close').addEventListener('click', function () { modal.close(); });
     modal.addEventListener('click', function (e) { if (e.target === modal) modal.close(); });
-    [wa, mail].forEach(function (a) { a.addEventListener('click', function () { setTimeout(function () { modal.close(); }, 300); }); });
-  })();
-
-  // Pestañas de las demos
-  document.querySelectorAll('.tab').forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      document.querySelectorAll('.tab').forEach(function (t) {
-        t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
-      });
-      document.querySelectorAll('.panel').forEach(function (p) {
-        p.classList.toggle('active', p.id === tab.dataset.panel);
-      });
+    [wa, mail].forEach(function (a) {
+      a.addEventListener('click', function () { setTimeout(function () { modal.close(); }, 300); });
     });
-  });
+  })();
 </script>
 </body>
 </html>
