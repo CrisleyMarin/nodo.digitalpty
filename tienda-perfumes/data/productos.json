@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "nombre": "Élan Nocturne",
+    "marca": "Maison Argent",
+    "precio": 89.99,
+    "stock": 12,
+    "descripcion": "Fragancia amaderada con notas de vainilla y cedro."
+  },
+  {
+    "id": 2,
+    "nombre": "Aurora Blanca",
+    "marca": "Lumière",
+    "precio": 64.5,
+    "stock": 20,
+    "descripcion": "Floral fresco con toques de jazmín y almizcle blanco."
+  },
+  {
+    "id": 3,
+    "nombre": "Vetiver Salvaje",
+    "marca": "Terra Nova",
+    "precio": 72,
+    "stock": 8,
+    "descripcion": "Herbal y terroso, con vetiver, pimienta negra y cuero."
+  },
+  {
+    "id": 4,
+    "nombre": "Rosa Imperial",
+    "marca": "Casa Valentina",
+    "precio": 95,
+    "stock": 5,
+    "descripcion": "Rosa búlgara intensa con fondo de ámbar y pachulí."
+  },
+  {
+    "id": 5,
+    "nombre": "Cítrico Solar",
+    "marca": "Lumière",
+    "precio": 48.75,
+    "stock": 30,
+    "descripcion": "Notas de bergamota, pomelo y flor de azahar."
+  },
+  {
+    "id": 6,
+    "nombre": "Oud Místico",
+    "marca": "Maison Argent",
+    "precio": 129.99,
+    "stock": 3,
+    "descripcion": "Oud profundo con incienso, azafrán y sándalo."
+  },
+  {
+    "id": 7,
+    "nombre": "Brisa Marina",
+    "marca": "Terra Nova",
+    "precio": 55,
+    "stock": 0,
+    "descripcion": "Acuático ligero con notas de sal marina y algas."
+  },
+  {
+    "id": 8,
+    "nombre": "Violeta Nocturna",
+    "marca": "Casa Valentina",
+    "precio": 68.25,
+    "stock": 15,
+    "descripcion": "Dulce y envolvente con violeta, vainilla y almendra."
+  }
+]

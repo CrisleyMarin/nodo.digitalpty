@@ -1,0 +1,17 @@
+{
+  "name": "tienda-perfumes-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Demo de tienda de perfumes con catálogo público y panel admin para gestionar inventario.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-session": "^1.18.1",
+    "googleapis": "^144.0.0"
+  }
+}

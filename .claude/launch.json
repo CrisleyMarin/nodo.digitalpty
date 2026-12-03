@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "tienda-perfumes",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "tienda-perfumes", "start"],
+      "port": 3000
+    }
+  ]
+}
