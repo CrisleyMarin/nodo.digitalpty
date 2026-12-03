@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin · Essence Perfumería</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="marca">
+    <div class="logo">ESSENCE<span>ADMINISTRACIÓN</span></div>
+    <nav><a href="index.html">Ver catálogo</a></nav>
+  </header>
+
+  <main>
+    <section id="panelLogin" class="panel-login">
+      <h2>Acceso de administrador</h2>
+      <input type="password" id="passwordInput" placeholder="Contraseña" />
+      <div id="errorLogin" class="mensaje-error"></div>
+      <button id="btnLogin">Entrar</button>
+    </section>
+
+    <section id="panelAdmin" class="panel-admin">
+      <div class="barra-admin">
+        <h2>Inventario</h2>
+        <button class="secundario" id="btnLogout">Cerrar sesión</button>
+      </div>
+
+      <form id="formNuevo" class="form-nuevo">
+        <input type="text" name="nombre" placeholder="Nombre" required />
+        <input type="text" name="marca" placeholder="Marca" required />
+        <input type="number" name="precio" placeholder="Precio" step="0.01" min="0" required />
+        <input type="number" name="stock" placeholder="Stock" min="0" required />
+        <input type="text" name="descripcion" placeholder="Descripción" />
+        <button type="submit">Agregar</button>
+      </form>
+
+      <div id="errorInventario" class="mensaje-error"></div>
+
+      <table class="inventario">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Marca</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Descripción</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tablaInventario"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
