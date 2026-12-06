@@ -63,9 +63,10 @@
   @keyframes pulse{50%{transform:scale(1.08);opacity:.8}}
   .hero-art .ring{position:absolute;inset:2%;border:2px dashed rgba(255,179,32,.35);border-radius:50%;animation:spin 30s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
-  .hero-burger{position:absolute;inset:12%;animation:float 4s ease-in-out infinite}
+  .hero-burger{position:absolute;inset:9%;animation:float 4s ease-in-out infinite}
+  .hero-burger img{width:100%;height:100%;object-fit:cover;border-radius:50%;box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 6px rgba(255,179,32,.25);animation:heroIn 1.1s cubic-bezier(.3,1.4,.5,1) both}
+  @keyframes heroIn{from{opacity:0;transform:scale(.6) rotate(-25deg)}}
   @keyframes float{50%{transform:translateY(-14px)}}
-  .hero-burger svg,.bg-burger svg{width:100%;height:100%}
   .floaty{position:absolute;font-size:40px;animation:float 5s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
   .sticker{position:absolute;right:2%;top:6%;width:120px;height:120px;border-radius:50%;background:var(--ketchup);display:grid;place-items:center;text-align:center;font-family:var(--display);font-size:22px;line-height:1;transform:rotate(12deg);animation:spin 18s linear infinite reverse;box-shadow:0 10px 30px rgba(0,0,0,.4)}
   .sticker span{display:block;animation:spin 18s linear infinite}
@@ -91,10 +92,10 @@
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
   .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:10px;transition:transform .35s cubic-bezier(.3,1.4,.5,1),box-shadow .35s,border-color .35s}
   .card:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 24px 40px rgba(0,0,0,.45);border-color:var(--mustard)}
-  .card .art{height:180px;display:grid;place-items:center;background:radial-gradient(circle at 50% 60%,rgba(255,179,32,.18),transparent 65%);border-radius:20px}
-  .card .art svg{height:160px;width:auto;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
-  .card:hover .art svg{transform:scale(1.1) rotate(4deg)}
-  .card .tag{position:absolute;top:16px;left:16px;background:var(--ketchup);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+  .card .art{height:220px;border-radius:20px;overflow:hidden;background:#000}
+  .card .art img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,1,.3,1),filter .4s}
+  .card:hover .art img{transform:scale(1.1);filter:saturate(1.15)}
+  .card .tag{position:absolute;top:30px;left:30px;z-index:1;background:var(--ketchup);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 10px;border-radius:999px}
   .card h3{font-size:28px}
   .card p{margin:0;color:var(--muted);font-size:15px;flex:1}
   .card .row{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
@@ -135,8 +136,9 @@
   /* ---------- Visítanos ---------- */
   .visit{background:var(--ketchup);border-radius:36px;padding:48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;align-items:center;position:relative;overflow:hidden}
   .visit h2{font-size:clamp(40px,5vw,64px)}
-  .visit .info{display:grid;gap:6px;font-size:18px;font-weight:500}
-  .visit .bg-burger{position:absolute;right:-40px;bottom:-60px;width:260px;opacity:.15;animation:spin 40s linear infinite}
+  .visit .info{display:grid;gap:6px;font-size:18px;font-weight:500;background:rgba(26,15,10,.72);backdrop-filter:blur(6px);border-radius:20px;padding:20px 24px}
+  .visit .bg-burger{position:absolute;inset:0 0 0 auto;width:55%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%);opacity:.55}
+  .visit .bg-burger img{width:100%;height:100%;object-fit:cover}
   footer{padding:32px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
   footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
@@ -155,8 +157,9 @@
   @keyframes itemIn{from{opacity:0;transform:translateX(30px)}}
   .item.out{animation:itemOut .3s ease forwards}
   @keyframes itemOut{to{opacity:0;transform:translateX(60px);height:0;padding:0}}
-  .item .thumb{width:64px;height:64px;border-radius:14px;background:var(--card);display:grid;place-items:center}
+  .item .thumb{width:64px;height:64px;border-radius:14px;background:var(--card);display:grid;place-items:center;overflow:hidden}
   .item .thumb svg{height:52px;width:auto}
+  .item .thumb img{width:100%;height:100%;object-fit:cover}
   .item b{display:block;font-size:16px}
   .item small{color:var(--muted);font-size:13px;display:block}
   .qty{display:flex;align-items:center;gap:6px;margin-top:6px}
@@ -184,11 +187,11 @@
   /* ---------- Toast y confirmación ---------- */
   .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,calc(100% + 40px));background:var(--cream);color:var(--bg);padding:14px 22px;border-radius:999px;font-weight:700;z-index:120;transition:transform .4s cubic-bezier(.3,1.5,.5,1);box-shadow:0 10px 30px rgba(0,0,0,.4)}
   .toast.show{transform:translate(-50%,0)}
-  .flyer{position:fixed;z-index:130;pointer-events:none}
+  .flyer{position:fixed;z-index:130;pointer-events:none;object-fit:cover;border-radius:20px}
   .done{position:fixed;inset:0;z-index:140;display:grid;place-items:center;background:rgba(26,15,10,.92);opacity:0;pointer-events:none;transition:opacity .3s}
   .done.open{opacity:1;pointer-events:auto}
   .done .box{text-align:center;max-width:420px;padding:24px}
-  .done .box svg{width:180px;margin:0 auto;animation:bump 1s .2s}
+  .done .box img{width:200px;height:200px;object-fit:cover;border-radius:50%;margin:0 auto;box-shadow:0 0 0 6px var(--mustard);animation:heroIn .8s cubic-bezier(.3,1.4,.5,1) both}
   .done h3{font-size:56px;margin:16px 0 8px;color:var(--mustard)}
   .done p{color:var(--muted)}
   .confetti{position:fixed;top:-20px;width:12px;height:18px;z-index:141;pointer-events:none;animation:fall linear forwards}
@@ -256,7 +259,7 @@
     <div class="hero-art" aria-hidden="true">
       <div class="glow"></div>
       <div class="ring"></div>
-      <div class="hero-burger" id="heroBurger"></div>
+      <div class="hero-burger"><img src="img/hero.jpg" alt="Hamburguesa con queso, tocino, lechuga y tomate" width="1000" height="1000" fetchpriority="high"></div>
       <div class="floaty" style="left:0;top:18%;animation-delay:-1s">🍅</div>
       <div class="floaty" style="left:6%;bottom:12%;animation-delay:-2.5s">🧀</div>
       <div class="floaty" style="right:4%;bottom:22%;animation-delay:-.5s">🥬</div>
@@ -335,7 +338,7 @@
 <section id="visitanos" style="padding-top:0">
   <div class="wrap">
     <div class="visit reveal">
-      <div class="bg-burger" id="bgBurger" aria-hidden="true"></div>
+      <div class="bg-burger" aria-hidden="true"><img src="img/local.jpg" alt="" loading="lazy"></div>
       <div style="position:relative">
         <h2>Ven con hambre</h2>
         <p style="font-size:19px;max-width:440px;margin:12px 0 24px">También puedes pedir para llevar o comer aquí con tu gente.</p>
@@ -354,7 +357,7 @@
 <footer>
   <div class="wrap">
     <div>© Brasa &amp; Bun · Ciudad de Panamá</div>
-    <div>Negocio de ejemplo · Sitio por <a href="../../" style="color:var(--mustard)">Nodo Digital</a></div>
+    <div>Negocio de ejemplo · Fotos de Unsplash · Sitio por <a href="../../" style="color:var(--mustard)">Nodo Digital</a></div>
   </div>
 </footer>
 
@@ -407,53 +410,105 @@
   var TAX = 0.07;
   var BASE_PRICE = 5.50; // pan + carne en "Arma la tuya"
 
-  /* ================= Dibujo de hamburguesas en SVG ================= */
+  /* ================= Dibujo de hamburguesas en SVG (constructor) ================= */
+  // Cada SVG lleva sus propios degradados y texturas; "u" es un prefijo único para los ids.
+  var uidN = 0;
+  function defs(u) {
+    return '<defs>' +
+      '<radialGradient id="' + u + 'bun" cx="35%" cy="25%" r="85%"><stop offset="0" stop-color="#F7C67A"/><stop offset=".35" stop-color="#E39A45"/><stop offset=".75" stop-color="#B8691F"/><stop offset="1" stop-color="#7E3F10"/></radialGradient>' +
+      '<linearGradient id="' + u + 'bunB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3D3A0"/><stop offset=".25" stop-color="#E2A458"/><stop offset="1" stop-color="#9A5418"/></linearGradient>' +
+      '<linearGradient id="' + u + 'meat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7B4529"/><stop offset=".45" stop-color="#5A2F18"/><stop offset="1" stop-color="#2E150A"/></linearGradient>' +
+      '<linearGradient id="' + u + 'chk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0BE62"/><stop offset=".5" stop-color="#D4932F"/><stop offset="1" stop-color="#9A6118"/></linearGradient>' +
+      '<linearGradient id="' + u + 'veg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9A04E"/><stop offset=".5" stop-color="#857A33"/><stop offset="1" stop-color="#55491C"/></linearGradient>' +
+      '<linearGradient id="' + u + 'chz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE07A"/><stop offset=".6" stop-color="#F7B21E"/><stop offset="1" stop-color="#D98A0C"/></linearGradient>' +
+      '<linearGradient id="' + u + 'let" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B6E37A"/><stop offset=".5" stop-color="#6DB43E"/><stop offset="1" stop-color="#3D7A22"/></linearGradient>' +
+      '<radialGradient id="' + u + 'tom" cx="50%" cy="30%" r="70%"><stop offset="0" stop-color="#FF7A5C"/><stop offset=".6" stop-color="#DE3424"/><stop offset="1" stop-color="#9E1A10"/></radialGradient>' +
+      '<linearGradient id="' + u + 'bac" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E2A17"/><stop offset=".35" stop-color="#F2B49A"/><stop offset=".55" stop-color="#B53A22"/><stop offset="1" stop-color="#6E1C0E"/></linearGradient>' +
+      '<radialGradient id="' + u + 'yolk" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#FFD978"/><stop offset=".7" stop-color="#F59E0B"/><stop offset="1" stop-color="#D97706"/></radialGradient>' +
+      '<filter id="' + u + 'tex" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.1"/><feComposite in2="SourceGraphic" operator="in"/></filter>' +
+      '<filter id="' + u + 'sh" x="-10%" y="-30%" width="120%" height="180%"><feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#000" flood-opacity=".45"/></filter>' +
+      '</defs>';
+  }
+  function bumpy(x1, x2, y, amp, step) { // borde irregular (para carne)
+    var d = '';
+    for (var x = x1; x < x2; x += step) d += 'Q' + (x + step / 2) + ' ' + (y + (Math.sin(x * 1.7) * amp)) + ' ' + Math.min(x + step, x2) + ' ' + y;
+    return d;
+  }
+  function pattyLayer(fill, specks) {
+    return function (y, h, u) {
+      var d = 'M10 ' + (y + h / 2) + 'Q4 ' + y + ' 22 ' + (y + 1) + bumpy(22, 178, y + 1, 2.5, 12) + 'Q196 ' + y + ' 190 ' + (y + h / 2) +
+              'Q198 ' + (y + h) + ' 176 ' + (y + h) + 'L24 ' + (y + h) + 'Q2 ' + (y + h) + ' 10 ' + (y + h / 2) + 'Z';
+      var s = '<path d="' + d + '" fill="url(#' + u + fill + ')"/>' +
+              '<path d="' + d + '" fill="#000" filter="url(#' + u + 'tex)" opacity=".55"/>';
+      for (var i = 0; i < 14; i++) {
+        var cx = 20 + (i * 37) % 162, cy = y + 4 + (i * 7) % (h - 8);
+        s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (1 + i % 3 * .6) + '" fill="' + specks + '" opacity=".7"/>';
+      }
+      return s + '<path d="M18 ' + (y + 4) + 'Q100 ' + (y - 1) + ' 182 ' + (y + 4) + '" stroke="#fff" stroke-opacity=".12" stroke-width="2" fill="none"/>';
+    };
+  }
   var LAYERS = {
-    bunBottom: { h: 26, name: 'Pan', draw: function (y, h) {
-      return '<path d="M12 ' + y + 'h176q6 0 6 6v4q0 ' + (h - 10) + ' -20 ' + (h - 10) + 'H26q-20 0 -20 -' + (h - 10) + 'v-4q0 -6 6 -6z" fill="#D9913F"/>' +
-             '<rect x="8" y="' + y + '" width="184" height="6" rx="3" fill="#F2C27E"/>'; } },
-    patty: { h: 26, name: 'Carne', draw: function (y, h) {
-      return '<rect x="4" y="' + y + '" width="192" height="' + h + '" rx="13" fill="#6B3A22"/>' +
-             '<rect x="4" y="' + (y + h - 9) + '" width="192" height="9" rx="4.5" fill="#4E2815"/>' +
-             '<path d="M30 ' + (y + 8) + 'l14 3M70 ' + (y + 6) + 'l14 3M110 ' + (y + 8) + 'l14 3M150 ' + (y + 6) + 'l14 3" stroke="#3A1E10" stroke-width="3" stroke-linecap="round"/>'; } },
-    chicken: { h: 26, name: 'Pollo crispy', draw: function (y, h) {
-      return '<rect x="6" y="' + y + '" width="188" height="' + h + '" rx="13" fill="#D9A441"/>' +
-             '<rect x="6" y="' + (y + h - 9) + '" width="188" height="9" rx="4.5" fill="#B5822A"/>' +
-             '<circle cx="40" cy="' + (y + 9) + '" r="3" fill="#F2C46B"/><circle cx="90" cy="' + (y + 7) + '" r="3" fill="#F2C46B"/><circle cx="140" cy="' + (y + 10) + '" r="3" fill="#F2C46B"/><circle cx="170" cy="' + (y + 7) + '" r="2.5" fill="#F2C46B"/>'; } },
-    veggie: { h: 26, name: 'Garbanzo', draw: function (y, h) {
-      return '<rect x="6" y="' + y + '" width="188" height="' + h + '" rx="13" fill="#8A8B3A"/>' +
-             '<rect x="6" y="' + (y + h - 9) + '" width="188" height="9" rx="4.5" fill="#666A28"/>' +
-             '<circle cx="50" cy="' + (y + 9) + '" r="3" fill="#B7B964"/><circle cx="100" cy="' + (y + 8) + '" r="3" fill="#B7B964"/><circle cx="150" cy="' + (y + 10) + '" r="3" fill="#B7B964"/>'; } },
-    cheese: { h: 10, name: 'Queso', draw: function (y) {
-      return '<path d="M10 ' + y + 'H190V' + (y + 8) + 'H160l-8 12-8-12H70l-9 14-9-14H10z" fill="#F6C343"/>'; } },
-    lettuce: { h: 12, name: 'Lechuga', draw: function (y, h) {
-      var d = 'M4 ' + (y + h);
-      for (var x = 4; x <= 196; x += 16) d += 'Q' + (x + 8) + ' ' + (y - 2) + ' ' + (x + 16) + ' ' + (y + h - 4);
-      return '<path d="' + d + 'L196 ' + (y + h) + 'Z" fill="#6BBF59"/><path d="' + d.replace('M4', 'M4') + '" fill="none" stroke="#4E9A3F" stroke-width="2"/>'; } },
-    tomato: { h: 10, name: 'Tomate', draw: function (y, h) {
-      return '<rect x="16" y="' + y + '" width="80" height="' + h + '" rx="5" fill="#E04A3A"/><rect x="104" y="' + y + '" width="80" height="' + h + '" rx="5" fill="#E04A3A"/>' +
-             '<rect x="26" y="' + (y + 3) + '" width="20" height="3" rx="1.5" fill="#F58B6F"/><rect x="114" y="' + (y + 3) + '" width="20" height="3" rx="1.5" fill="#F58B6F"/>'; } },
+    bunBottom: { h: 26, name: 'Pan', draw: function (y, h, u) {
+      return '<path d="M8 ' + y + 'H192Q198 ' + y + ' 196 ' + (y + 8) + 'Q192 ' + (y + h) + ' 170 ' + (y + h) + 'H30Q8 ' + (y + h) + ' 4 ' + (y + 8) + 'Q2 ' + y + ' 8 ' + y + 'Z" fill="url(#' + u + 'bunB)"/>' +
+             '<path d="M8 ' + y + 'H192Q198 ' + y + ' 196 ' + (y + 8) + 'Q192 ' + (y + h) + ' 170 ' + (y + h) + 'H30Q8 ' + (y + h) + ' 4 ' + (y + 8) + 'Q2 ' + y + ' 8 ' + y + 'Z" fill="#000" filter="url(#' + u + 'tex)" opacity=".18"/>'; } },
+    patty: { h: 26, name: 'Carne', draw: pattyLayer('meat', '#1E0D05') },
+    chicken: { h: 26, name: 'Pollo crispy', draw: pattyLayer('chk', '#FBE3A6') },
+    veggie: { h: 26, name: 'Garbanzo', draw: pattyLayer('veg', '#D6CF83') },
+    cheese: { h: 10, name: 'Queso', draw: function (y, h, u) {
+      return '<path d="M8 ' + y + 'H192L196 ' + (y + 6) + 'Q192 ' + (y + 9) + ' 180 ' + (y + 8) + 'Q172 ' + (y + 8) + ' 168 ' + (y + 14) + 'Q163 ' + (y + 22) + ' 158 ' + (y + 12) +
+             'Q150 ' + (y + 8) + ' 120 ' + (y + 8) + 'Q104 ' + (y + 8) + ' 100 ' + (y + 16) + 'Q96 ' + (y + 26) + ' 90 ' + (y + 15) + 'Q86 ' + (y + 8) + ' 60 ' + (y + 8) +
+             'Q44 ' + (y + 8) + ' 40 ' + (y + 13) + 'Q36 ' + (y + 19) + ' 32 ' + (y + 11) + 'Q28 ' + (y + 8) + ' 14 ' + (y + 8) + 'L4 ' + (y + 6) + 'Z" fill="url(#' + u + 'chz)"/>' +
+             '<path d="M20 ' + (y + 2) + 'H120" stroke="#FFF3B8" stroke-width="2" stroke-linecap="round" opacity=".7"/>'; } },
+    lettuce: { h: 12, name: 'Lechuga', draw: function (y, h, u) {
+      var d = 'M2 ' + (y + h);
+      for (var x = 2; x < 198; x += 14) d += 'Q' + (x + 4) + ' ' + (y - 3 + (x % 3) * 2) + ' ' + (x + 9) + ' ' + (y + 3) + 'Q' + (x + 12) + ' ' + (y + h + 2) + ' ' + (x + 14) + ' ' + (y + h - 2);
+      var s = '<path d="' + d + 'L198 ' + (y + h + 2) + 'L2 ' + (y + h + 2) + 'Z" fill="url(#' + u + 'let)"/>';
+      for (var v = 12; v < 190; v += 22) s += '<path d="M' + v + ' ' + (y + h) + 'q4 -6 10 -9" stroke="#E4F7C4" stroke-width="1.2" fill="none" opacity=".6"/>';
+      return s; } },
+    tomato: { h: 10, name: 'Tomate', draw: function (y, h, u) {
+      var s = '';
+      [[12, 92], [100, 186]].forEach(function (p) {
+        s += '<rect x="' + p[0] + '" y="' + y + '" width="' + (p[1] - p[0]) + '" height="' + h + '" rx="5" fill="url(#' + u + 'tom)"/>';
+        for (var x = p[0] + 12; x < p[1] - 8; x += 16) s += '<ellipse cx="' + x + '" cy="' + (y + 5) + '" rx="3" ry="2" fill="#FFD6A0" opacity=".8"/>';
+      });
+      return s; } },
     onion: { h: 8, name: 'Cebolla', draw: function (y, h) {
-      return '<rect x="20" y="' + y + '" width="70" height="' + h + '" rx="4" fill="#F1E4F7" stroke="#B57EDC" stroke-width="2"/><rect x="100" y="' + y + '" width="80" height="' + h + '" rx="4" fill="#F1E4F7" stroke="#B57EDC" stroke-width="2"/>'; } },
-    bacon: { h: 10, name: 'Tocino', draw: function (y, h) {
-      var d = 'M8 ' + (y + 5);
-      for (var x = 8; x < 192; x += 23) d += 'q11.5 -8 23 0';
-      return '<path d="' + d + '" stroke="#B5452E" stroke-width="' + h + '" fill="none" stroke-linecap="round"/><path d="' + d + '" stroke="#F0A48A" stroke-width="2" fill="none"/>'; } },
+      var s = '';
+      [[16, 70], [64, 130], [120, 186]].forEach(function (p) {
+        s += '<rect x="' + p[0] + '" y="' + y + '" width="' + (p[1] - p[0]) + '" height="' + h + '" rx="4" fill="#F7EDFA" fill-opacity=".85" stroke="#9D5BC4" stroke-width="2"/>' +
+             '<path d="M' + (p[0] + 6) + ' ' + (y + 4) + 'H' + (p[1] - 6) + '" stroke="#C99BE0" stroke-width="1.2"/>';
+      });
+      return s; } },
+    bacon: { h: 10, name: 'Tocino', draw: function (y, h, u) {
+      var d = 'M6 ' + (y + 2);
+      for (var i = 0; i < 8; i++) d += 'q11.75 -5 23.5 0';
+      d += 'v' + (h - 2);
+      for (var j = 0; j < 8; j++) d += 'q-11.75 -5 -23.5 0';
+      return '<path d="' + d + 'Z" fill="url(#' + u + 'bac)"/><path d="' + d + 'Z" fill="#000" filter="url(#' + u + 'tex)" opacity=".25"/>'; } },
     pickles: { h: 8, name: 'Pepinillos', draw: function (y) {
       var s = '';
-      [36, 78, 122, 164].forEach(function (cx) { s += '<ellipse cx="' + cx + '" cy="' + (y + 4) + '" rx="18" ry="4.5" fill="#8DB34A" stroke="#5E7F2A" stroke-width="2"/>'; });
+      [34, 76, 120, 164].forEach(function (cx) {
+        s += '<ellipse cx="' + cx + '" cy="' + (y + 4) + '" rx="19" ry="4.5" fill="#7FA43A" stroke="#4E6B1F" stroke-width="2"/><ellipse cx="' + cx + '" cy="' + (y + 4) + '" rx="12" ry="2.2" fill="#C5D98A" opacity=".7"/>';
+      });
       return s; } },
     jalapeno: { h: 8, name: 'Jalapeño', draw: function (y) {
       var s = '';
-      [30, 70, 110, 150, 175].forEach(function (cx) { s += '<circle cx="' + cx + '" cy="' + (y + 4) + '" r="6" fill="#3E8E3A" stroke="#2A6427" stroke-width="2"/><circle cx="' + cx + '" cy="' + (y + 4) + '" r="2" fill="#E8F2C8"/>'; });
+      [28, 66, 104, 142, 176].forEach(function (cx) {
+        s += '<circle cx="' + cx + '" cy="' + (y + 4) + '" r="7" fill="#2F7D32" stroke="#1B5E20" stroke-width="1.5"/><circle cx="' + cx + '" cy="' + (y + 4) + '" r="4" fill="#C8E6A0"/><circle cx="' + (cx - 1) + '" cy="' + (y + 3) + '" r="1" fill="#F5F5DC"/><circle cx="' + (cx + 1.5) + '" cy="' + (y + 5) + '" r="1" fill="#F5F5DC"/>';
+      });
       return s; } },
-    egg: { h: 12, name: 'Huevo', draw: function (y, h) {
-      return '<path d="M14 ' + (y + h) + 'Q20 ' + y + ' 60 ' + (y + 2) + 'Q100 ' + (y - 2) + ' 140 ' + (y + 2) + 'Q182 ' + y + ' 186 ' + (y + h) + 'Z" fill="#FFFDF5"/><ellipse cx="100" cy="' + (y + 5) + '" rx="22" ry="6" fill="#FFB320"/>'; } },
-    bunTop: { h: 58, name: 'Pan', draw: function (y, h) {
-      var s = '<path d="M6 ' + (y + h) + 'C6 ' + (y - 6) + ' 194 ' + (y - 6) + ' 194 ' + (y + h) + 'Z" fill="#E09A45"/>' +
-              '<path d="M28 ' + (y + 36) + 'Q44 ' + (y + 16) + ' 78 ' + (y + 11) + '" stroke="#F6C98A" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>';
-      [[60, 18, -20], [100, 12, 10], [140, 20, 30], [80, 30, 0], [125, 34, -15], [40, 36, 20], [160, 38, -30]].forEach(function (p) {
-        s += '<ellipse cx="' + p[0] + '" cy="' + (y + p[1]) + '" rx="5" ry="2.6" transform="rotate(' + p[2] + ' ' + p[0] + ' ' + (y + p[1]) + ')" fill="#FFF4E2"/>';
+    egg: { h: 12, name: 'Huevo', draw: function (y, h, u) {
+      return '<path d="M10 ' + (y + h) + 'Q6 ' + (y + 2) + ' 40 ' + (y + 3) + 'Q60 ' + (y - 3) + ' 100 ' + (y + 1) + 'Q150 ' + (y - 4) + ' 170 ' + (y + 3) + 'Q196 ' + (y + 2) + ' 190 ' + (y + h) + 'Z" fill="#FFFDF5"/>' +
+             '<path d="M14 ' + (y + h) + 'Q40 ' + (y + h - 3) + ' 186 ' + (y + h) + '" stroke="#D9A066" stroke-width="2" fill="none" opacity=".6"/>' +
+             '<ellipse cx="104" cy="' + (y + 3) + '" rx="22" ry="7" fill="url(#' + u + 'yolk)"/><ellipse cx="98" cy="' + (y + 1) + '" rx="6" ry="2" fill="#fff" opacity=".6"/>'; } },
+    bunTop: { h: 58, name: 'Pan', draw: function (y, h, u) {
+      var dome = 'M4 ' + (y + h) + 'C2 ' + (y - 8) + ' 198 ' + (y - 8) + ' 196 ' + (y + h) + 'Q196 ' + (y + h + 3) + ' 190 ' + (y + h + 2) + 'H10Q4 ' + (y + h + 3) + ' 4 ' + (y + h) + 'Z';
+      var s = '<path d="' + dome + '" fill="url(#' + u + 'bun)"/>' +
+              '<path d="' + dome + '" fill="#000" filter="url(#' + u + 'tex)" opacity=".12"/>' +
+              '<path d="M30 ' + (y + 32) + 'Q48 ' + (y + 12) + ' 86 ' + (y + 8) + '" stroke="#FFE2B0" stroke-width="7" fill="none" stroke-linecap="round" opacity=".45"/>';
+      [[60, 18, -20], [100, 11, 10], [140, 19, 30], [80, 30, 0], [125, 32, -15], [42, 36, 20], [160, 37, -30], [104, 44, 15], [70, 46, -10], [138, 47, 25]].forEach(function (p) {
+        var cy = y + p[1];
+        s += '<g transform="rotate(' + p[2] + ' ' + p[0] + ' ' + cy + ')"><ellipse cx="' + p[0] + '" cy="' + (cy + 1) + '" rx="5" ry="2.6" fill="#7E3F10" opacity=".35"/><ellipse cx="' + p[0] + '" cy="' + cy + '" rx="4.6" ry="2.3" fill="#FFF6E0"/></g>';
       });
       return s; } }
   };
@@ -462,6 +517,7 @@
   // opts.animate: true = todas caen en cascada; número = solo esa capa cae.
   function burgerSVG(stack, opts) {
     opts = opts || {};
+    var u = 'b' + (uidN++) + '-';
     var pad = 8, total = 0;
     stack.forEach(function (k) { total += LAYERS[k].h - 2; });
     var H = Math.max(opts.minH || 0, total + pad * 2 + 14);
@@ -470,51 +526,35 @@
       var L = LAYERS[k];
       y -= L.h - 2;
       var cls = 'layer';
-      if (opts.animate === true) cls += ' drop';
-      if (opts.animate === i) cls += ' drop';
+      if (opts.animate === true || opts.animate === i) cls += ' drop';
       var delay = opts.animate === true ? ' style="animation-delay:' + (i * 0.12 + (opts.delay || 0)).toFixed(2) + 's"' : '';
-      body += '<g class="' + cls + '"' + delay + '>' + L.draw(y, L.h) + '</g>';
+      body += '<g class="' + cls + '"' + delay + ' filter="url(#' + u + 'sh)">' + L.draw(y, L.h, u) + '</g>';
     });
-    return '<svg viewBox="0 0 200 ' + H + '" preserveAspectRatio="xMidYMax meet" role="img" aria-label="' + (opts.label || 'Hamburguesa') + '">' + body + '</svg>';
+    return '<svg viewBox="0 0 200 ' + H + '" preserveAspectRatio="xMidYMax meet" role="img" aria-label="' + (opts.label || 'Hamburguesa') + '">' + defs(u) + body + '</svg>';
   }
 
-  var FRIES = '<svg viewBox="0 0 200 200" role="img" aria-label="Papas"><g fill="#FFC93C" stroke="#E0A21B" stroke-width="2"><rect x="58" y="30" width="14" height="90" rx="4" transform="rotate(-10 65 75)"/><rect x="80" y="18" width="14" height="100" rx="4" transform="rotate(-4 87 68)"/><rect x="102" y="22" width="14" height="96" rx="4" transform="rotate(5 109 70)"/><rect x="122" y="34" width="14" height="86" rx="4" transform="rotate(12 129 77)"/><rect x="92" y="40" width="14" height="80" rx="4"/></g><path d="M48 90h104l-12 96H60z" fill="#E8402B"/><path d="M48 90h104l-3 22H51z" fill="#C9301E"/><circle cx="100" cy="146" r="18" fill="#FFF4E2"/><text x="100" y="152" text-anchor="middle" font-family="Anton,Impact" font-size="16" fill="#E8402B">B&amp;B</text></svg>';
-  var RINGS = '<svg viewBox="0 0 200 200" role="img" aria-label="Aros de cebolla"><g fill="none" stroke-width="16"><ellipse cx="80" cy="130" rx="48" ry="30" stroke="#C98A2E"/><ellipse cx="122" cy="100" rx="46" ry="28" stroke="#E0A245"/><ellipse cx="96" cy="70" rx="40" ry="24" stroke="#D49438"/></g><g fill="#F6D08A"><circle cx="60" cy="115" r="3"/><circle cx="140" cy="90" r="3"/><circle cx="96" cy="56" r="3"/><circle cx="118" cy="120" r="3"/></g></svg>';
-  var WINGS = '<svg viewBox="0 0 200 200" role="img" aria-label="Alitas"><ellipse cx="100" cy="160" rx="80" ry="18" fill="#FFF4E2"/><g fill="#C2501F"><path d="M50 140c-10-30 10-60 40-50 20 6 18 40-6 52z"/><path d="M100 140c-6-34 20-58 46-44 20 12 10 44-18 50z"/><path d="M76 110c-4-30 20-50 42-38 16 10 8 38-14 44z"/></g><g fill="#E8793F"><circle cx="70" cy="110" r="4"/><circle cx="126" cy="110" r="4"/><circle cx="96" cy="86" r="4"/></g></svg>';
-  function cup(color, label, straw) {
-    return '<svg viewBox="0 0 200 200" role="img" aria-label="' + label + '"><rect x="112" y="6" width="10" height="70" rx="4" fill="' + straw + '" transform="rotate(12 117 40)"/><path d="M56 50h88l-12 140H68z" fill="#FFF4E2"/><path d="M60 80h80l-8 96H68z" fill="' + color + '"/><rect x="50" y="40" width="100" height="16" rx="6" fill="#E8402B"/><circle cx="100" cy="128" r="16" fill="#FFF4E2" opacity=".9"/><text x="100" y="134" text-anchor="middle" font-family="Anton,Impact" font-size="14" fill="#1A0F0A">B&amp;B</text></svg>';
-  }
-  var SHAKE = '<svg viewBox="0 0 200 200" role="img" aria-label="Malteada"><rect x="108" y="0" width="10" height="60" rx="4" fill="#E8402B" transform="rotate(14 113 30)"/><path d="M62 60h76l-12 130H74z" fill="#FFF4E2" opacity=".9"/><path d="M66 80h68l-10 104H76z" fill="#C98A5C"/><path d="M56 64c0-30 88-30 88 0z" fill="#FFF4E2"/><circle cx="100" cy="30" r="10" fill="#E8402B"/><path d="M100 20q6-14 14-16" stroke="#4E9A3F" stroke-width="3" fill="none"/><rect x="52" y="58" width="96" height="10" rx="5" fill="#F6E6CE"/></svg>';
-
-  /* ================= Menú ================= */
+  /* ================= Menú (fotos en img/) ================= */
   var MENU = [
-    { id: 'clasica', cat: 'burger', name: 'La Clásica', desc: 'Carne a la brasa, queso cheddar, lechuga, tomate y salsa de la casa.', price: 7.50,
-      stack: ['bunBottom', 'patty', 'cheese', 'tomato', 'lettuce', 'bunTop'] },
-    { id: 'doble', cat: 'burger', tag: 'Más pedida', name: 'Doble Fuego', desc: 'Dos carnes de 150 g, doble cheddar, pepinillos y cebolla.', price: 10.50,
-      stack: ['bunBottom', 'patty', 'cheese', 'patty', 'cheese', 'pickles', 'onion', 'bunTop'] },
-    { id: 'bbq', cat: 'burger', name: 'Bacon BBQ', desc: 'Tocino crujiente, cheddar, aros de cebolla y salsa BBQ ahumada.', price: 9.75,
-      stack: ['bunBottom', 'patty', 'cheese', 'bacon', 'onion', 'bunTop'] },
-    { id: 'diabla', cat: 'burger', tag: 'Picante', name: 'La Diabla', desc: 'Jalapeños, pepper jack, chipotle y lechuga. Solo para valientes.', price: 9.25,
-      stack: ['bunBottom', 'patty', 'cheese', 'jalapeno', 'lettuce', 'bunTop'] },
-    { id: 'criolla', cat: 'burger', name: 'La Criolla', desc: 'Huevo frito, tocino, queso y tomate. El desayuno en un pan.', price: 9.95,
-      stack: ['bunBottom', 'patty', 'bacon', 'cheese', 'egg', 'tomato', 'bunTop'] },
-    { id: 'crispy', cat: 'burger', name: 'Pollo Crispy', desc: 'Pechuga empanizada, pepinillos, lechuga y mayo de ajo.', price: 8.50,
-      stack: ['bunBottom', 'chicken', 'pickles', 'lettuce', 'bunTop'] },
-    { id: 'verde', cat: 'burger', tag: 'Veggie', name: 'Huerta', desc: 'Medallón de garbanzo, tomate, cebolla morada y lechuga.', price: 8.25,
-      stack: ['bunBottom', 'veggie', 'tomato', 'onion', 'lettuce', 'bunTop'] },
-    { id: 'papas', cat: 'side', name: 'Papas rústicas', desc: 'Con piel, sal de mar y romero. Porción para compartir.', price: 3.50, art: FRIES },
-    { id: 'aros', cat: 'side', name: 'Aros de cebolla', desc: 'Empanizados en cerveza, con dip de mostaza y miel.', price: 4.25, art: RINGS },
-    { id: 'alitas', cat: 'side', name: 'Alitas BBQ (6)', desc: 'Seis alitas a la brasa bañadas en BBQ de la casa.', price: 6.75, art: WINGS },
-    { id: 'limonada', cat: 'drink', name: 'Limonada de hierbabuena', desc: 'Natural, frappé, hecha al momento.', price: 2.75, art: cup('#B9E07A', 'Limonada', '#6BBF59') },
-    { id: 'soda', cat: 'drink', name: 'Soda', desc: 'Lata de 355 ml. Pregunta por los sabores.', price: 1.75, art: cup('#5B2A1A', 'Soda', '#FFB320') },
-    { id: 'malteada', cat: 'drink', tag: 'Nuevo', name: 'Malteada de dulce de leche', desc: 'Helado artesanal, dulce de leche y crema batida.', price: 4.95, art: SHAKE }
+    { id: 'clasica', cat: 'burger', name: 'La Clásica', desc: 'Carne a la brasa, queso cheddar, lechuga, tomate y salsa de la casa.', price: 7.50 },
+    { id: 'doble', cat: 'burger', tag: 'Más pedida', name: 'Doble Fuego', desc: 'Dos carnes de 150 g, doble cheddar, pepinillos y cebolla.', price: 10.50 },
+    { id: 'bbq', cat: 'burger', name: 'Bacon BBQ', desc: 'Tocino crujiente, cheddar fundido, pepinillos y salsa BBQ ahumada.', price: 9.75 },
+    { id: 'diabla', cat: 'burger', tag: 'Picante', name: 'La Diabla', desc: 'Pan de remolacha, pepper jack, chipotle y lechuga. Solo para valientes.', price: 9.25 },
+    { id: 'criolla', cat: 'burger', name: 'La Criolla', desc: 'Tocino, queso fundido y huevo. El desayuno en un pan.', price: 9.95 },
+    { id: 'crispy', cat: 'burger', name: 'Pollo BBQ', desc: 'Pollo desmechado a la brasa, salsa de la casa y cebollín.', price: 8.50 },
+    { id: 'verde', cat: 'burger', tag: 'Fresca', name: 'Huerta', desc: 'Carne a la brasa con tomate, cebolla morada y mucha lechuga.', price: 8.25 },
+    { id: 'papas', cat: 'side', name: 'Papas trufadas', desc: 'Con parmesano, perejil y aceite de trufa. Para compartir.', price: 4.50 },
+    { id: 'aros', cat: 'side', name: 'Aros de cebolla', desc: 'Empanizados en cerveza, con dip de mostaza y miel.', price: 4.25 },
+    { id: 'alitas', cat: 'side', name: 'Alitas picantes (8)', desc: 'Ocho alitas a la brasa con salsa picante de la casa.', price: 7.50 },
+    { id: 'limonada', cat: 'drink', name: 'Limonada de hierbabuena', desc: 'Natural, con limón, hierbabuena y mucho hielo.', price: 2.75 },
+    { id: 'limonada2', cat: 'drink', name: 'Limonada clásica', desc: 'Limones recién exprimidos. Jarra individual.', price: 2.25 },
+    { id: 'malteada', cat: 'drink', tag: 'Nuevo', name: 'Malteada de galleta', desc: 'Helado de vainilla, galleta de chocolate y sirope.', price: 4.95 }
   ];
+  MENU.forEach(function (m) { m.img = 'img/' + m.id + '.jpg'; });
   var byId = {};
   MENU.forEach(function (m) { byId[m.id] = m; });
 
-  function artFor(item, opts) {
-    if (item.stack) return burgerSVG(item.stack, Object.assign({ label: item.name }, opts || {}));
-    return item.art;
+  function artFor(item) {
+    return '<img src="' + item.img + '" alt="' + item.name + '" loading="lazy" width="600" height="600">';
   }
   function money(n) { return '$' + n.toFixed(2); }
 
@@ -547,7 +587,7 @@
     if (!btn) return;
     var m = byId[btn.dataset.id];
     addToCart({ key: m.id, id: m.id, name: m.name, price: m.price });
-    flyToCart(btn.closest('.card').querySelector('.art svg'));
+    flyToCart(btn.closest('.card').querySelector('.art img'));
     btn.classList.add('ok'); btn.textContent = '✓';
     setTimeout(function () { btn.classList.remove('ok'); btn.textContent = '+'; }, 900);
     toast(m.name + ' agregada al pedido');
@@ -615,10 +655,11 @@
   });
 
   /* ================= Carrito ================= */
-  var STORE = 'brasabun-cart-v1';
+  var STORE = 'brasabun-cart-v2';
   var cart = [];
   var mode = 'delivery';
   try { cart = JSON.parse(localStorage.getItem(STORE)) || []; } catch (e) { cart = []; }
+  cart = cart.filter(function (i) { return i.stack || byId[i.id]; });
 
   var drawer = document.getElementById('drawer');
   var overlay = document.getElementById('overlay');
@@ -758,7 +799,7 @@
 
   var done = document.getElementById('done');
   function showDone() {
-    document.getElementById('doneArt').innerHTML = burgerSVG(['bunBottom', 'patty', 'cheese', 'bacon', 'lettuce', 'bunTop'], { animate: true });
+    document.getElementById('doneArt').innerHTML = '<img src="img/hero.jpg" alt="">';
     done.classList.add('open');
     var colors = ['#FFB320', '#E8402B', '#6BBF59', '#FFF4E2'];
     for (var i = 0; i < 70; i++) {
@@ -813,8 +854,6 @@
   }
 
   // Hamburguesa del hero: se arma capa por capa al cargar
-  document.getElementById('heroBurger').innerHTML = burgerSVG(byId.doble.stack, { animate: true, delay: .2, label: 'Doble Fuego' });
-  document.getElementById('bgBurger').innerHTML = burgerSVG(byId.clasica.stack);
   renderBuild('all');
   renderCart();
 })();
