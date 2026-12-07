@@ -131,7 +131,7 @@ export const Desktop: React.FC<{voice: boolean}> = ({voice}) => {
             <div style={{opacity: s4a, fontFamily: DISPLAY, fontSize: 130, fontWeight: 900, lineHeight: '136px', color: '#F5F7FA'}}>Empecemos hoy</div>
             <div style={{opacity: s4b, transform: `translateY(${(1 - s4b) * 24}px)`, marginTop: 22, fontSize: 40, color: '#C9D2DF'}}>Tu restaurante con una web que recibe pedidos</div>
             <div style={{display: 'flex', alignItems: 'center', gap: 40, marginTop: 50, opacity: s4c, transform: `translateY(${(1 - s4c) * 24}px)`}}>
-              <div style={{background: C.amber, color: C.navy, fontSize: 40, fontWeight: 800, padding: '24px 48px', borderRadius: 24}}>WhatsApp 6159-1475</div>
+              <div style={{background: C.amber, color: C.navy, fontSize: 40, fontWeight: 800, padding: '24px 48px', borderRadius: 24}}>Cotiza tu web sin costo</div>
               <div style={{fontSize: 34, fontWeight: 800, letterSpacing: 6, color: '#F5F7FA'}}>NODO DIGITAL</div>
             </div>
           </div>

@@ -154,7 +154,7 @@ export const Reel: React.FC<{voice: boolean}> = ({voice}) => {
           Tu restaurante con una web que recibe pedidos
         </div>
         <div style={{opacity: s4c, transform: `translateY(${(1 - s4c) * 30}px)`, marginTop: 64, background: C.amber, color: C.navy, fontSize: 42, fontWeight: 800, padding: '28px 56px', borderRadius: 28}}>
-          WhatsApp 6159-1475
+          Cotiza tu web sin costo
         </div>
         <div style={{opacity: s4c, marginTop: 64, fontSize: 36, fontWeight: 800, letterSpacing: 6, color: '#F5F7FA'}}>NODO DIGITAL</div>
       </AbsoluteFill>
