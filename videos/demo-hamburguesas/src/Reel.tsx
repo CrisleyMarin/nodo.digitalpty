@@ -63,7 +63,7 @@ export const Reel: React.FC<{voice: boolean}> = ({voice}) => {
       <Audio src={staticFile('music.wav')} volume={voice ? 0.25 : 0.7} />
 
       {/* fondo: foto difuminada + degradado cálido */}
-      <Img src={staticFile('bg.jpg')} style={{position: 'absolute', inset: -80, width: 1240, height: 2080, objectFit: 'cover', filter: 'blur(40px) saturate(1.3)', opacity: 0.45, transform: `scale(${1.05 + t * 0.004})`}} />
+      <Img src={staticFile('bg-blur.jpg')} style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, objectFit: 'cover', opacity: 0.45, transform: `scale(${1.05 + t * 0.004})`}} />
       <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 30%, rgba(255,179,32,.18), transparent 55%), linear-gradient(180deg, rgba(26,15,10,.55), rgba(26,15,10,.92))'}} />
 
       {/* sello y título superior */}
@@ -82,7 +82,7 @@ export const Reel: React.FC<{voice: boolean}> = ({voice}) => {
           position: 'absolute', left: (1080 - PW) / 2, top: 300, width: PW, height: PH, borderRadius: 64, background: '#0b0705',
           boxShadow: '0 50px 110px rgba(0,0,0,.6), 0 0 0 3px rgba(255,244,226,.12)',
           transform: `translateY(${(1 - phoneIn) * 300}px) rotate(${tilt * (1 - dim)}deg) scale(${1 - dim * 0.06})`,
-          opacity: interpolate(phoneIn, [0, 0.4], [0, 1], clamp) * (1 - dim * 0.8), filter: `blur(${dim * 8}px)`,
+          opacity: interpolate(phoneIn, [0, 0.4], [0, 1], clamp) * (1 - dim * 0.8), filter: dim > 0 ? `blur(${dim * 8}px)` : undefined,
         }}
       >
         <div style={{position: 'absolute', left: BZ, top: BZ, width: SW, height: SH, borderRadius: 50, overflow: 'hidden', background: C.bg}}>

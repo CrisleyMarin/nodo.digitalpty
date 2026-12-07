@@ -51,7 +51,7 @@ export const Desktop: React.FC<{voice: boolean}> = ({voice}) => {
       {voice ? <Audio src={staticFile('voz.wav')} /> : null}
       <Audio src={staticFile('music.wav')} volume={voice ? 0.25 : 0.7} />
 
-      <Img src={staticFile('bg.jpg')} style={{position: 'absolute', inset: -100, width: 2120, height: 1280, objectFit: 'cover', filter: 'blur(50px) saturate(1.3)', opacity: 0.45, transform: `scale(${1.05 + t * 0.004})`}} />
+      <Img src={staticFile('bg-blur.jpg')} style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, objectFit: 'cover', opacity: 0.45, transform: `scale(${1.05 + t * 0.004})`}} />
       <AbsoluteFill style={{background: 'radial-gradient(circle at 70% 40%, rgba(255,179,32,.16), transparent 55%), linear-gradient(90deg, rgba(26,15,10,.92) 0%, rgba(26,15,10,.6) 45%, rgba(26,15,10,.75) 100%)'}} />
 
       {/* columna izquierda: título, pasos y texto */}
@@ -88,7 +88,7 @@ export const Desktop: React.FC<{voice: boolean}> = ({voice}) => {
       </div>
 
       {/* ventana del navegador con la grabación real */}
-      <div style={{position: 'absolute', left: BX, top: BY, width: BW, height: BH, borderRadius: 22, overflow: 'hidden', background: '#0b0705', boxShadow: '0 50px 120px rgba(0,0,0,.65), 0 0 0 2px rgba(255,244,226,.1)', transform: `translateY(${(1 - winIn) * 120}px) scale(${(0.94 + winIn * 0.06) * (1 - dim * 0.05)})`, opacity: interpolate(winIn, [0, 0.4], [0, 1], clamp) * (1 - dim * 0.85), filter: `blur(${dim * 8}px)`}}>
+      <div style={{position: 'absolute', left: BX, top: BY, width: BW, height: BH, borderRadius: 22, overflow: 'hidden', background: '#0b0705', boxShadow: '0 50px 120px rgba(0,0,0,.65), 0 0 0 2px rgba(255,244,226,.1)', transform: `translateY(${(1 - winIn) * 120}px) scale(${(0.94 + winIn * 0.06) * (1 - dim * 0.05)})`, opacity: interpolate(winIn, [0, 0.4], [0, 1], clamp) * (1 - dim * 0.85), filter: dim > 0 ? `blur(${dim * 8}px)` : undefined}}>
         <div style={{height: BAR, background: '#2a1c14', display: 'flex', alignItems: 'center', gap: 10, padding: '0 20px'}}>
           {['#ff6159', '#ffbd2e', '#28c941'].map((c) => <div key={c} style={{width: 14, height: 14, borderRadius: 7, background: c}} />)}
           <div style={{marginLeft: 22, width: 460, height: 28, borderRadius: 14, background: 'rgba(255,244,226,.1)', fontSize: 16, color: C.muted, display: 'flex', alignItems: 'center', paddingLeft: 16}}>🔒 brasaybun.com</div>
