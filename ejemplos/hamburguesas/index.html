@@ -97,7 +97,7 @@
   .tab.active{background:var(--cream);color:var(--bg);border-color:var(--cream)}
   /* Rueda del menú: los productos van montados sobre una rueda que gira al deslizar */
   .glass{background:var(--card);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--line)}
-  .wheel{position:relative;height:600px;border-radius:36px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;outline:none}
+  .wheel{position:relative;isolation:isolate;height:600px;border-radius:36px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;outline:none}
   .wheel:focus-visible{box-shadow:0 0 0 3px var(--mustard)}
   .wheel.dragging{cursor:grabbing}
   .wheel-frame{position:absolute;pointer-events:none;will-change:transform}
@@ -657,7 +657,7 @@
   var wPointer = document.getElementById('wPointer');
   var wDetail = document.getElementById('wDetail');
   var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var list = [], slots = [], step = 30, rot = 0, R = 500, cx = 0, cy = 0, SIZE = 220, active = -1, anim = null;
+  var catList = [], slots = [], step = 30, rot = 0, R = 500, cx = 0, cy = 0, SIZE = 220, active = -1, anim = null;
 
   function mod(n, m) { return ((n % m) + m) % m; }
 
@@ -711,7 +711,7 @@
   function showDetail() {
     var m = slots[active];
     wDetail.innerHTML = '<div class="w-info"><div class="w-meta">' + (m.tag ? '<span class="w-tag">' + m.tag + '</span>' : '') +
-      '<span>' + (list.indexOf(m) + 1) + ' de ' + list.length + '</span></div><h3>' + m.name + '</h3><p>' + m.desc + '</p>' +
+      '<span>' + (catList.indexOf(m) + 1) + ' de ' + catList.length + '</span></div><h3>' + m.name + '</h3><p>' + m.desc + '</p>' +
       '<div class="w-chips">' + m.ings.map(function (g) { return '<span>' + g[0] + ' ' + g[1] + '</span>'; }).join('') + '</div>' +
       '<button class="w-zoom" id="wZoom">🔍 Ver en grande</button></div>' +
       '<div class="w-buy"><span class="price">' + money(m.price) + '</span><button class="btn btn-primary" id="wAdd">Agregar +</button></div>';
@@ -744,9 +744,9 @@
   }
 
   function setCategory(cat) {
-    list = MENU.filter(function (m) { return cat === 'todo' || m.cat === cat; });
+    catList = MENU.filter(function (m) { return cat === 'todo' || m.cat === cat; });
     slots = [];
-    while (slots.length < 10) slots = slots.concat(list); // rueda llena aunque la categoría sea corta
+    while (slots.length < 10) slots = slots.concat(catList); // rueda llena aunque la categoría sea corta
     step = 360 / slots.length;
     wItems.innerHTML = slots.map(function (m) {
       return '<button class="w-item" tabindex="-1" aria-label="' + m.name + '"><img src="' + m.img + '" alt="" draggable="false"></button>';
@@ -848,7 +848,7 @@
     big.src = m.lg;                                // y se cambia por la grande al cargar
     zPhoto.classList.remove('zoomed', 'pop'); void zPhoto.offsetWidth; zPhoto.classList.add('pop');
     zHint.textContent = 'Toca la foto para acercar';
-    zInfo.innerHTML = '<div class="w-meta">' + (m.tag ? '<span class="w-tag">' + m.tag + '</span>' : '') + '<span>' + (list.indexOf(m) + 1) + ' de ' + list.length + '</span></div>' +
+    zInfo.innerHTML = '<div class="w-meta">' + (m.tag ? '<span class="w-tag">' + m.tag + '</span>' : '') + '<span>' + (catList.indexOf(m) + 1) + ' de ' + catList.length + '</span></div>' +
       '<h3 id="zName">' + m.name + '</h3><p>' + m.desc + '</p><h4>Lleva</h4><ul class="z-ings">' +
       m.ings.map(function (g, i) { return '<li style="animation-delay:' + (0.15 + i * 0.07).toFixed(2) + 's"><span>' + g[0] + '</span>' + g[1] + '</li>'; }).join('') +
       '</ul><div class="z-buy"><span class="price">' + money(m.price) + '</span><button class="btn btn-primary" id="zAdd">Agregar al pedido +</button></div>';
