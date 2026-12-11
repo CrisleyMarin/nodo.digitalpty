@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Post 2 · 3 toques</title>
+<link rel="stylesheet" href="estilos.css">
+<style>
+.head{position:absolute;left:64px;top:70px;right:64px;text-align:center}
+h1{font-size:88px;margin-top:18px}
+.row{position:absolute;left:0;right:0;top:350px;display:flex;justify-content:center;gap:30px}
+.step{width:300px;text-align:center}
+.step .phone{position:relative;width:280px;height:606px;margin:0 auto;border-radius:40px;padding:10px}
+.step .phone .scr{border-radius:31px}
+.num{width:64px;height:64px;border-radius:50%;background:var(--ketchup);color:var(--cream);font-family:'Inter Display';font-weight:900;font-size:34px;
+  display:grid;place-items:center;margin:0 auto 18px;box-shadow:0 10px 24px rgba(232,64,43,.4)}
+.lbl{font-family:'Inter Display';font-weight:900;font-size:28px;line-height:1.1;margin-top:24px}
+.lbl small{display:block;font-family:Inter;font-weight:500;font-size:20px;color:var(--muted);margin-top:8px;line-height:1.3}
+.arrow{position:absolute;top:640px;font-size:40px;color:var(--mustard);z-index:3}
+/* chat de WhatsApp dibujado */
+.wa{height:100%;display:flex;flex-direction:column;background:#0B141A}
+.wa .bar{background:#1F2C34;padding:46px 18px 14px;display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px;text-align:left}
+.wa .av{width:40px;height:40px;border-radius:50%;background:var(--mustard);color:#1A0F0A;display:grid;place-items:center;font-size:13px;font-weight:900;flex:none}
+.wa .bar small{display:block;font-weight:400;font-size:13px;color:#8FA3AE}
+.wa .chat{flex:1;padding:16px 12px;background:#0B141A radial-gradient(#132028 1px,transparent 1px) 0 0/14px 14px;text-align:left}
+.bub{background:#005C4B;color:#E9EDEF;border-radius:14px 4px 14px 14px;padding:12px 14px;font-size:14px;line-height:1.45;margin-left:18px}
+.bub b{font-weight:800}
+.bub .t{text-align:right;font-size:11px;color:#9FC6BC;margin-top:4px}
+.bub2{background:#1F2C34;color:#E9EDEF;border-radius:4px 14px 14px 14px;padding:12px 14px;font-size:15px;line-height:1.4;margin:14px 30px 0 0}
+.bub2 .t{text-align:right;font-size:11px;color:#8FA3AE;margin-top:4px}
+</style></head>
+<body>
+<div class="glow"></div><div class="grain"></div>
+<div class="head">
+  <div class="eyebrow">Tu web, tu mejor mesero</div>
+  <h1>Del antojo al pedido<br>en <em>3 toques</em></h1>
+</div>
+<div class="row">
+  <div class="step">
+    <div class="num">1</div>
+    <div class="phone"><div class="scr"><img src="img/grande.jpg" alt=""></div></div>
+    <div class="lbl">Lo ve en grande<small>Foto, precio e ingredientes</small></div>
+  </div>
+  <div class="step">
+    <div class="num">2</div>
+    <div class="phone"><div class="scr"><img src="img/carrito.jpg" alt=""></div></div>
+    <div class="lbl">Lo agrega al carrito<small>Total con ITBMS y delivery</small></div>
+  </div>
+  <div class="step">
+    <div class="num">3</div>
+    <div class="phone"><div class="scr"><div class="wa">
+      <div class="bar"><div class="av">B&amp;B</div><div>Brasa &amp; Bun<small>en línea</small></div></div>
+      <div class="chat">
+        <div class="bub">¡Hola! Quiero hacer un pedido 🍔<br><br>
+          1× La Criolla — $9.95<br>1× Burger a tu gusto — $11.50<br><br>
+          <b>Total: $25.45</b><br>Delivery a: Obarrio, Calle 50<br>A nombre de: Ana
+          <div class="t">12:30 ✓✓</div></div>
+        <div class="bub2">¡Recibido, Ana! Sale en 25 min 🔥<div class="t">12:31</div></div>
+      </div>
+    </div></div></div>
+    <div class="lbl">Llega a tu WhatsApp<small>Listo para preparar</small></div>
+  </div>
+</div>
+<div class="note">Restaurante de ejemplo: Brasa &amp; Bun</div>
+<div class="foot">
+  <img src="img/logo.png" alt="">
+  <div class="brand">NODO DIGITAL<small>Páginas web en Panamá</small></div>
+  <div class="cta">Quiero la mía · DM</div>
+</div>
+</body></html>
